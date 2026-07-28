@@ -12,22 +12,19 @@ import java.util.List;
 
 public class actionsDemo {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         WebDriver driver = new ChromeDriver();
         driver.manage().window().maximize();
-
-//        WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
-
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+//      WebDriverWait w = new WebDriverWait(driver, Duration.ofSeconds(5));
         driver.get("https://www.amazon.com/");
-//
-//        List<WebElement> items = driver.findElements(By.cssSelector("a[id='nav-link-accountList']"));
-//        w.until(ExpectedConditions.visibilityOfElementLocated(By.id("nav_ya_signin")));
-
         Actions a = new Actions(driver);
-        WebElement move = driver.findElement(By.cssSelector("a[id='nav-link-accountList']"));
+        WebElement move = driver.findElement(By.cssSelector("div[id='nav-link-accountList']"));
 
-        a.moveToElement(driver.findElement(By.id("twotabsearchtextbox"))).click().keyDown(Keys.SHIFT).sendKeys("iphone").build().perform();
+        //composite action
+        a.moveToElement(driver.findElement(By.id("twotabsearchtextbox"))).click().keyDown(Keys.SHIFT).sendKeys("iphone").doubleClick().build().perform();
 
-
+        //Moves to specific element and right click using context click
+        a.moveToElement(move).contextClick().build().perform();
     }
 }
