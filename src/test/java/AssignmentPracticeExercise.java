@@ -14,35 +14,21 @@ public class AssignmentPracticeExercise {
         driver.manage().window().maximize();
 
         driver.get("https://rahulshettyacademy.com/AutomationPractice/");
-        WebElement checkbox = driver.findElement(By.id("checkBoxOption2"));
-        checkbox.click();
+        driver.findElement(By.cssSelector("#checkBoxOption2")).click();
+        String checkbox = driver.findElement(By.cssSelector("[id='checkbox-example'] label:nth-child(3)")).getText();
 
-        String checkboxLabel = checkbox.findElement(By.id("checkBoxOption2")).getText().trim();
+        Select s = new Select(driver.findElement(By.id("dropdown-class-example")));
+        s.selectByVisibleText(checkbox);
 
-     //   String checkboxLabel = checkbox.findElement(By.xpath("label");
+        driver.findElement(By.id("name")).sendKeys(checkbox);
+        driver.findElement(By.id("alertbtn")).click();
 
-        System.out.println(checkboxLabel);
+        String alertText = driver.switchTo().alert().getText();
 
-
-
-//        WebElement staticDropdown = driver.findElement(By.id("dropdown-class-example"));
-//        Select dropdown = new Select(staticDropdown);
-//
-//        for (int i=1; i<3;i++)
-//        {
-//            dropdown.selectByValue(s);
-//
-//            while(!dropdown.getFirstSelectedOption().getText().equals(s))
-//            {
-//
-//            }
-//        }
-
-
-
-
-
-       // driver.quit();
+        if(alertText.contains(checkbox))
+        {
+            System.out.println("Success! The required label " +checkbox+" is present in the alert");
+        }
 
     }
 }
