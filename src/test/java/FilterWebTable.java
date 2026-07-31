@@ -23,6 +23,7 @@ public class FilterWebTable {
                 .collect(Collectors.toList());
         //1 result
         Assert.assertEquals(veggies.size(), filteredList.size());
+        driver.quit();
 
     }
 }
